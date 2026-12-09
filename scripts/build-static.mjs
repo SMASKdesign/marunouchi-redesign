@@ -126,6 +126,8 @@ write(
 const q = (v) => `"${String(v).replace(/(["\\])/g, "\\$1")}"`;
 const headerLines = SECURITY_HEADERS.map((h) => `  Header always set ${h.key} ${q(h.value)}`).join("\n");
 const hostRe = DEFAULT_PRODUCTION_HOSTS.map((h) => h.replace(/\./g, "\\.")).join("|");
+// www. の無い本番の住所（www. 付きで来た時の転送先）
+const apexRe = DEFAULT_PRODUCTION_HOSTS.filter((h) => !h.startsWith("www.")).map((h) => h.replace(/\./g, "\\.")).join("|");
 
 write(
   path.join(PUB, ".htaccess"),
@@ -154,9 +156,9 @@ ${headerLines}
     Header always set X-Robots-Tag "noindex, nofollow"
   </If>
 
-  # ページは毎回、新しいかどうかを確かめさせる（文言を直したら、すぐ映るように）
+  # ページは毎回、新しいかどうかを確かめさせる（今のサイトと同じ値。文言を直したら、すぐ映るように）
   <FilesMatch "\\.(html|txt|xml)$">
-    Header set Cache-Control "no-cache"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>
 
@@ -168,10 +170,17 @@ ${headerLines}
   RewriteEngine On
   RewriteBase /
 
-  # http で来たら https へ（サーバーの設定で「常時 SSL」にしていない時だけ、下の 3 行の # を外す）
-  # RewriteCond %{HTTPS} !=on
-  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # 今のサイトと同じ転送（本番の住所の時だけ。確認用の住所では転送しない）
+  # 1) http で来たら https へ
+  RewriteCond %{HTTPS} !on
+  RewriteCond %{HTTP_HOST} ^(${hostRe})$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # 2) www. 付きで来たら、www. なしへ（? 以下はそのまま付く）
+  RewriteCond %{HTTP_HOST} ^www\\.(${apexRe})$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # 今のサイトの共有画像（/ogp.png）は、新しい共有画像へ（SNS に残っている古い共有カードのため）
+  RewriteRule ^ogp\\.png$ /ogp.jpg [R=301,L]
 
   # . で始まるファイル（.htaccess など）は開けない
   RewriteRule (^|/)\\.(?!well-known/) - [F,L]
@@ -227,5 +236,11 @@ return [
 ];
 `,
 );
+
+// サーバーのファイルマネージャーなどで 1 回で上げられるよう、公開フォルダの中身を zip にもする（. で始まるファイルも入る）
+const ZIP = "marunouchi-asset.co.jp_public_html.zip";
+const z = spawnSync("tar", ["-a", "-c", "-f", `../${ZIP}`, "."], { cwd: PUB, stdio: "inherit" });
+if (z.status === 0) say(`zip：${path.relative(ROOT, path.join(DIST, ZIP))}`);
+else say("zip は作れませんでした（public_html の中身を、そのまま上げてください）");
 
 say(`できました：${path.relative(ROOT, PUB)}（サーバーの公開フォルダへ、中身をそのまま上げる）`);

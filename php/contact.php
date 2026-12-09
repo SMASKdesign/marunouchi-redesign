@@ -98,8 +98,9 @@ function ma_ok(): never
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    // 今のサイトの受け口と同じ答え方（GET などで開かれた時）
     header('Allow: POST');
-    ma_reply(405);
+    ma_json(['error' => 'Method Not Allowed'], 405);
 }
 
 // ── ほかのサイトのページから送らせない ─────────────────────────
