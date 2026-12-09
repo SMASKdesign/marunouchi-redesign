@@ -2668,8 +2668,47 @@ html[data-splash="out"] .splash {
   box-shadow: 0 0 0 4px rgb(31 94 170 / 0.15);
 }
 
-.field-input:user-invalid {
-  border-color: #c03a2b;
+/* 送信時の確認で見つかった欄だけ赤くする（読み上げの aria-invalid と同じ時に変わる） */
+.field-input[aria-invalid="true"] {
+  border-color: #b3261e;
+  background: #fdf1ef;
+}
+
+.field-error {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #b3261e;
+}
+
+/* 色だけに頼らず、頭に小さな印を置く */
+.field-error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+  background: #b3261e;
+  translate: 0 2px;
+}
+
+.form-alert {
+  margin-bottom: 36px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #b3261e;
   background: #fdf1ef;
 }
 
@@ -2695,12 +2734,20 @@ textarea.field-input {
   overflow: hidden;
 }
 
+.agree-wrap {
+  margin-top: 40px;
+}
+
 .agree {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 40px;
   font-size: 14px;
+}
+
+.agree input[aria-invalid="true"] {
+  outline: 2px solid #b3261e;
+  outline-offset: 2px;
 }
 
 .agree input {
@@ -2733,6 +2780,51 @@ textarea.field-input {
   letter-spacing: 0.08em;
   color: var(--ink);
   cursor: pointer;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* 送信できたあと */
+.form-done {
+  text-align: center;
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.form-done-label {
+  font-family: var(--font-en), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--blue);
+}
+
+.form-done-title {
+  margin-top: 18px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.form-done-title:focus {
+  outline: none;
+}
+
+.form-done-body {
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.form-done-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 44px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 /* ---------- プライバシーポリシー ---------- */

@@ -3,6 +3,7 @@ node_modules/
 out/
 *.tsbuildinfo
 .env*
+!.env.example
 .claude/settings.local.json
 # 確認用の画面写真は手元だけ
 preview-*.png
