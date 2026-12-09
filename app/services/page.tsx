@@ -5,9 +5,10 @@ import CityArt from "@/components/CityArt";
 import CircleLink from "@/components/CircleLink";
 import ContactCta from "@/components/ContactCta";
 import Process from "@/components/Process";
-import { meta, services, servicesPage } from "@/lib/content";
+import { services, servicesPage } from "@/lib/content";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = meta.services;
+export const metadata: Metadata = pageMeta("services", "/services/");
 
 const ART = { "web-system": "map", consulting: "plan", creative: "mark" } as const;
 

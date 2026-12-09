@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { nav } from "@/lib/content";
 import Ring from "./Ring";
 import Arrow from "./Arrow";
@@ -18,6 +18,16 @@ const menuItems = [
 export default function Header() {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // スクロール連動の CSS が使えないブラウザだけ、少し下へ進んだら印を付けてメニューボタンを出す
+  useEffect(() => {
+    if (CSS.supports("animation-timeline: scroll()")) return;
+    const html = document.documentElement;
+    const update = () => html.toggleAttribute("data-scrolled", window.scrollY > 120);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const isCurrent = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href);
 
@@ -76,7 +86,7 @@ export default function Header() {
               <span className="sr-only">メニューを閉じる</span>
             </button>
           </form>
-          <nav className="container menu-nav">
+          <nav className="container menu-nav" aria-label="メニューのリンク">
             <ul>
               {menuItems.map((m, i) => (
                 <li key={m.href} style={{ "--i": i } as React.CSSProperties}>

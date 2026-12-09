@@ -3,9 +3,10 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import ContactCta from "@/components/ContactCta";
 import Arrow from "@/components/Arrow";
-import { about, meta } from "@/lib/content";
+import { about } from "@/lib/content";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = meta.about;
+export const metadata: Metadata = pageMeta("about", "/about/");
 
 export default function AboutPage() {
   return (

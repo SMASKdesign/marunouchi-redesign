@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 5660",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 5660"
+    "start": "next start -H 127.0.0.1 -p 5660",
+    "start:prod": "next start -H 127.0.0.1 -p 3000",
+    "preview:prod": "node scripts/preview-prod.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",
@@ -22,5 +24,8 @@
   },
   "overrides": {
     "postcss": "8.5.33"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

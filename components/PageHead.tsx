@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_URL, jsonLd } from "@/lib/site";
 
 type Crumb = { href?: string; label: string };
 
@@ -11,8 +12,21 @@ type Props = {
 
 // 下層ページの頭：小さなパンくず、大きな英字、和文の見出し
 export default function PageHead({ crumbs, label, title, lead }: Props) {
+  // パンくずを検索エンジンにも伝える（今いるページは URL なしで最後に置く）
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: `${SITE_URL}${c.href}` } : {}),
+    })),
+  };
+
   return (
     <section className="page-head">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumb)} />
       <div className="container">
         <nav aria-label="パンくずリスト" className="crumbs">
           <ol>

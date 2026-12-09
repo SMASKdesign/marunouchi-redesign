@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
-import { contactPage, meta } from "@/lib/content";
+import { contactPage } from "@/lib/content";
 import ContactForm from "./ContactForm";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = meta.contact;
+export const metadata: Metadata = pageMeta("contact", "/contact/");
 
 export default function ContactPage() {
   return (

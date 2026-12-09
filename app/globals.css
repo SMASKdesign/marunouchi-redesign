@@ -22,6 +22,9 @@
   --blue-hi: #6fa9ec;
   --grad: linear-gradient(110deg, #5b9be0 0%, #1f5eaa 52%, #174a87 100%);
   --radius-xl: clamp(40px, 6vw, 96px);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* 小さな動きの共通の減速カーブ */
+  --field-line: #7f8fa3; /* 入力欄の枠。白地に 3:1 以上 */
+  --field-line-hover: #5d6e84;
   --pad: clamp(20px, 5vw, 80px);
   --max: 1240px;
   --en: var(--font-en), "Helvetica Neue", Arial, sans-serif;
@@ -37,6 +40,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 24px;
+}
+
+/* スマホ・タブレットでは右上に固定のメニューボタンがあるので、移った先がその下に隠れないよう余白を取る */
+@media (max-width: 960px) {
+  html {
+    scroll-padding-top: 96px;
+  }
 }
 
 body {
@@ -94,12 +104,24 @@ dd {
   text-wrap: pretty;
 }
 
+/* スマホで押したときの遅れをなくし、押した印は会社の青で薄く出す */
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(31 94 170 / 0.15);
+}
+
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
 
 .dark :focus-visible,
+.site-footer :focus-visible,
 .menu :focus-visible {
   outline-color: var(--blue-hi);
 }
@@ -219,7 +241,7 @@ dd {
 .text-link-arrow {
   width: 15px;
   height: 15px;
-  transition: translate 0.25s ease;
+  transition: translate 0.25s var(--ease-out);
 }
 
 .text-link:hover .text-link-arrow {
@@ -275,7 +297,7 @@ dd {
 .cl-arrow {
   width: 18px;
   height: 18px;
-  transition: translate 0.25s ease;
+  transition: translate 0.25s var(--ease-out);
 }
 
 .cl:hover .cl-ring,
@@ -335,7 +357,7 @@ a:hover .cl-arrow {
   background: currentColor;
   scale: 0 1;
   transform-origin: right;
-  transition: scale 0.3s ease;
+  transition: scale 0.3s var(--ease-out);
 }
 
 .header-nav a:hover::after,
@@ -349,7 +371,7 @@ a:hover .cl-arrow {
   border-radius: 999px;
   background: var(--ink);
   color: #fff;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s var(--ease-out);
 }
 
 .header-contact:hover {
@@ -379,12 +401,31 @@ a:hover .cl-arrow {
   }
 }
 
+/* スクロール連動に未対応のブラウザ（Firefox など）では、Header.tsx が付ける data-scrolled で出し入れする */
+@supports not (animation-timeline: scroll()) {
+  @media (min-width: 961px) {
+    .menu-btn:not(.menu-btn-close) {
+      transition: opacity 0.25s var(--ease-out), scale 0.25s var(--ease-out), visibility 0.25s;
+    }
+    html:not([data-scrolled]) .menu-btn:not(.menu-btn-close) {
+      opacity: 0;
+      visibility: hidden;
+      scale: 0.6;
+    }
+  }
+}
+
 @keyframes menu-show {
   from {
     opacity: 0;
     visibility: hidden;
     scale: 0.6;
   }
+}
+
+/* 固定のメニューボタンは濃い区画の上にも来るので、輪の内側に白い縁を足してどの地でも見せる */
+.menu-btn:focus-visible {
+  box-shadow: 0 0 0 4px #fff;
 }
 
 .menu-btn {
@@ -431,7 +472,7 @@ a:hover .cl-arrow {
   width: 16px;
   height: 1.5px;
   background: var(--ink);
-  transition: rotate 0.3s ease, translate 0.3s ease;
+  transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out);
 }
 
 .menu-core.is-close i:first-child {
@@ -469,7 +510,7 @@ a:hover .cl-arrow {
   background: var(--dark);
   opacity: 0;
   transition:
-    opacity 0.35s ease,
+    opacity 0.35s var(--ease-out),
     display 0.35s,
     overlay 0.35s;
   transition-behavior: allow-discrete;
@@ -526,7 +567,7 @@ a:hover .cl-arrow {
   font-size: clamp(24px, 3.6vw, 44px);
   font-weight: 700;
   line-height: 1.3;
-  transition: color 0.2s ease;
+  transition: color 0.2s var(--ease-out);
 }
 
 .menu-nav a:hover,
@@ -534,10 +575,17 @@ a:hover .cl-arrow {
   color: var(--blue-hi);
 }
 
+/* 今いるページは色だけでなく下線でも示す */
+.menu-nav a[aria-current="page"] span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
 .menu-arrow {
   width: 26px;
   height: 26px;
-  transition: translate 0.25s ease;
+  transition: translate 0.25s var(--ease-out);
 }
 
 .menu-nav a:hover .menu-arrow {
@@ -579,7 +627,16 @@ html[data-splash] .splash {
   justify-items: center;
   gap: 36px;
   background: var(--ice);
-  transition: opacity 0.7s ease, visibility 0.7s;
+  transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+  /* JS が動かなかったときの保険：4 秒たったら必ず消える */
+  animation: splash-failsafe 0.7s 4s forwards;
+}
+
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 html[data-splash="out"] .splash {
@@ -867,6 +924,11 @@ html[data-splash="out"] .splash {
   }
   .hero-scroll[data-gone] .hero-inner {
     visibility: hidden;
+  }
+  /* 薄くなった途中でキーボードで戻ってきたときは、はっきり見せる */
+  .hero-scroll .hero-inner:focus-within {
+    opacity: 1;
+    translate: none;
   }
   /* 夜になった街からそのまま続くので、上は切らない。
      次の区画を画面の半分ぶん街の上へ重ね、沈んでいく街の上に見出しが昇ってくるようにする
@@ -1621,13 +1683,13 @@ html[data-splash="out"] .splash {
   inset: -16px;
   border-radius: 50%;
   border: 1px solid rgb(31 94 170 / 0.22);
-  transition: inset 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.6s ease;
+  transition: inset 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.6s var(--ease-out);
 }
 
 .cta-orb-arrow {
   width: 28px;
   height: 28px;
-  transition: translate 0.3s ease;
+  transition: translate 0.3s var(--ease-out);
 }
 
 .cta-orb:hover {
@@ -1643,8 +1705,13 @@ html[data-splash="out"] .splash {
   translate: 5px 0;
 }
 
+/* 球の光った所に文字が重なっても読めるよう、文字の下に薄い影を敷く */
+.cta-orb-text {
+  text-shadow: 0 1px 2px rgb(13 47 92 / 0.6);
+}
+
 .cta-orb:focus-visible {
-  outline: 3px solid var(--blue-hi);
+  outline: 3px solid var(--blue);
   outline-offset: 8px;
 }
 
@@ -1735,7 +1802,7 @@ html[data-splash="out"] .splash {
 .footer-nav a {
   position: relative;
   color: var(--on-dark);
-  transition: color 0.2s ease;
+  transition: color 0.2s var(--ease-out);
 }
 
 .footer-nav a::after {
@@ -1748,7 +1815,7 @@ html[data-splash="out"] .splash {
   background: var(--blue-hi);
   scale: 0 1;
   transform-origin: right;
-  transition: scale 0.3s ease;
+  transition: scale 0.3s var(--ease-out);
 }
 
 .footer-nav a:hover {
@@ -2536,7 +2603,7 @@ html[data-splash="out"] .splash {
 
 .def-table a {
   border-bottom: 1px solid rgb(111 169 236 / 0.5);
-  transition: color 0.2s ease;
+  transition: color 0.2s var(--ease-out);
 }
 
 .def-table a:hover {
@@ -2561,7 +2628,7 @@ html[data-splash="out"] .splash {
 
 .inline-link {
   border-bottom: 1px solid currentColor;
-  transition: color 0.2s ease;
+  transition: color 0.2s var(--ease-out);
 }
 
 .inline-link:hover {
@@ -2647,18 +2714,18 @@ html[data-splash="out"] .splash {
   width: 100%;
   margin-top: 10px;
   padding: 15px 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
   border-radius: 14px;
   background: var(--ice);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
   line-height: 1.6;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
 .field-input:hover {
-  border-color: #a9bcd5;
+  border-color: var(--field-line-hover);
 }
 
 .field-input:focus-visible {
@@ -2674,6 +2741,13 @@ html[data-splash="out"] .splash {
   background: #fdf1ef;
 }
 
+/* 誤りのある欄でも、いま入力している欄だと分かるように青の輪を出す */
+.field-input[aria-invalid="true"]:focus-visible {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(31 94 170 / 0.45);
+}
+
 .field-error {
   display: flex;
   align-items: baseline;
@@ -2687,7 +2761,7 @@ html[data-splash="out"] .splash {
 
 /* 色だけに頼らず、頭に小さな印を置く */
 .field-error::before {
-  content: "!";
+  content: "!" / "";
   flex: none;
   display: grid;
   place-items: center;
@@ -2751,6 +2825,7 @@ textarea.field-input {
 }
 
 .agree input {
+  flex: none;
   width: 20px;
   height: 20px;
   accent-color: var(--blue);
@@ -2782,7 +2857,7 @@ textarea.field-input {
   cursor: pointer;
 }
 
-.submit:disabled {
+.submit[aria-disabled="true"] {
   cursor: progress;
   opacity: 0.6;
 }
@@ -2894,6 +2969,22 @@ textarea.field-input {
   border-top: 1px dashed var(--line);
   font-size: 14px;
   text-align: right;
+}
+
+/* ---------- 404 ---------- */
+
+.nf {
+  padding-bottom: clamp(96px, 12vw, 180px);
+}
+
+.nf-nav {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.nf-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(24px, 3vw, 44px);
 }
 
 /* ---------- スクロールで静かに出る（入りの中で終える） ---------- */

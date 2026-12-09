@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Splash from "@/components/Splash";
 import { meta } from "@/lib/content";
+import { OG_IMAGE, SITE_NAME, SITE_URL, jsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -20,11 +21,15 @@ const noto = Noto_Sans_JP({
   preload: false,
 });
 
+// 検索に出すかどうかは middleware.ts が URL で決める（本番の URL 以外は出さない）
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // ページごとの題名・説明・正式な URL は各ページの pageMeta で付ける（ここで付けると 404 などに引き継がれる）
   title: meta.home.title,
-  description: meta.home.description,
-  robots: { index: false, follow: false },
-  formatDetection: { telephone: false },
+  applicationName: SITE_NAME,
+  openGraph: { type: "website", locale: "ja_JP", siteName: SITE_NAME, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
@@ -39,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ja" className={`${manrope.variable} ${noto.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: splashScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([organizationJsonLd, websiteJsonLd])} />
       </head>
       <body>
         <Splash />

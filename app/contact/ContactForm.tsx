@@ -40,6 +40,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [notice, setNotice] = useState("");
   const doneRef = useRef<HTMLHeadingElement>(null);
+  const alertRef = useRef<HTMLParagraphElement>(null);
 
   // 入力し直したら、その欄の注意書きを消す（入力中には新しい注意を出さない）
   function clearError(field: ContactField) {
@@ -94,15 +95,17 @@ export default function ContactForm() {
       const data = (await res.json().catch(() => null)) as { error?: string } | null;
       setNotice(data?.error ?? t.failed);
       setStatus("failed");
+      requestAnimationFrame(() => alertRef.current?.focus());
     } catch {
       setNotice(t.network);
       setStatus("failed");
+      requestAnimationFrame(() => alertRef.current?.focus());
     }
   }
 
   if (status === "done") {
     return (
-      <div className="form-card form-done" role="status">
+      <div className="form-card form-done">
         <p className="form-done-label">{t.doneLabel}</p>
         <h2 ref={doneRef} tabIndex={-1} className="form-done-title">
           {t.doneTitle}
@@ -121,7 +124,7 @@ export default function ContactForm() {
   return (
     <form className="form-card" method="post" action={CONTACT_ENDPOINT} onSubmit={onSubmit} noValidate>
       {status === "failed" ? (
-        <p role="alert" className="form-alert">
+        <p ref={alertRef} tabIndex={-1} role="alert" className="form-alert">
           {notice}
         </p>
       ) : null}
@@ -257,6 +260,7 @@ export default function ContactForm() {
           <span>
             <Link href="/privacy/" target="_blank" rel="noopener">
               プライバシーポリシー
+              <span className="sr-only">（新しいタブで開きます）</span>
             </Link>
             {c.agree}
           </span>
@@ -266,7 +270,8 @@ export default function ContactForm() {
       </div>
 
       <div className="submit-row">
-        <button type="submit" className="submit" disabled={sending} aria-disabled={sending}>
+        {/* 送信中も disabled にしない（フォーカスが外れて位置を失うため）。二重送信は onSubmit で止める */}
+        <button type="submit" className="submit" aria-disabled={sending}>
           <CircleMark />
           {sending ? t.sending : c.submit}
         </button>

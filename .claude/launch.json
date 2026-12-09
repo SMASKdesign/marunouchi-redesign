@@ -4,8 +4,20 @@
     {
       "name": "marunouchi-redesign",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5660
+    },
+    {
+      "name": "marunouchi-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview:prod"
+      ],
+      "port": 5661
     }
   ]
 }

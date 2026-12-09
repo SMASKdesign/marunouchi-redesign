@@ -4,7 +4,11 @@ import CircleLink, { CircleMark } from "@/components/CircleLink";
 import ContactCta from "@/components/ContactCta";
 import Process from "@/components/Process";
 import Arrow from "@/components/Arrow";
+import type { Metadata } from "next";
 import { home, services } from "@/lib/content";
+import { pageMeta } from "@/lib/site";
+
+export const metadata: Metadata = pageMeta("home", "/");
 
 const ART = { "web-system": "map", consulting: "plan", creative: "mark" } as const;
 

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import ContactCta from "@/components/ContactCta";
-import { address, company, meta, services } from "@/lib/content";
+import { address, company, services } from "@/lib/content";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = meta.company;
+export const metadata: Metadata = pageMeta("company", "/company/");
 
 export default function CompanyPage() {
   return (

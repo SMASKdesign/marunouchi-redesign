@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
-import { meta, privacy } from "@/lib/content";
+import { privacy } from "@/lib/content";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = meta.privacy;
+export const metadata: Metadata = pageMeta("privacy", "/privacy/");
 
 export default function PrivacyPage() {
   return (
