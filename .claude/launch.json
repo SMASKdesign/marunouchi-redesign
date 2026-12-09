@@ -18,6 +18,15 @@
         "preview:prod"
       ],
       "port": 5661
+    },
+    {
+      "name": "marunouchi-static-php",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview:static"
+      ],
+      "port": 5662
     }
   ]
 }

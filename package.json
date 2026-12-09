@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 5660",
     "start:prod": "next start -H 127.0.0.1 -p 3000",
-    "preview:prod": "node scripts/preview-prod.mjs"
+    "preview:prod": "node scripts/preview-prod.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "preview:static": "node scripts/php-local.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",

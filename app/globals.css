@@ -464,6 +464,27 @@ a:hover .cl-arrow {
   }
 }
 
+/* 下へ読み進めている間は、丸いボタンを画面の上へ逃がして本文の右端を隠さない（Header.tsx が data-menu-away を付ける）。
+   上へ戻すとすぐ戻る。キーボードで選んだときは必ず見せる */
+.menu-btn:not(.menu-btn-close) {
+  /* opacity・scale・visibility は、スクロール連動に未対応のブラウザで出し入れに使う分（上の @supports not） */
+  transition:
+    translate 0.35s var(--ease-out),
+    opacity 0.25s var(--ease-out),
+    scale 0.25s var(--ease-out),
+    visibility 0.25s;
+}
+
+html[data-menu-away] .menu-btn:not(.menu-btn-close):not(:focus-visible) {
+  translate: 0 calc(-100% - 40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn:not(.menu-btn-close) {
+    transition: none;
+  }
+}
+
 /* 固定のメニューボタンは濃い区画の上にも来るので、輪の内側に白い縁を足してどの地でも見せる */
 .menu-btn:focus-visible {
   box-shadow: 0 0 0 4px #fff;
@@ -1717,7 +1738,8 @@ html[data-splash="out"] .splash {
   border-radius: 50%;
   color: #fff;
   font-weight: 700;
-  font-size: clamp(17px, 1.5vw, 20px);
+  /* 19px 以上＝WCAG の「大きい文字」（太字 18.66px 以上）。背景の青とのコントラスト 3:1 を満たす */
+  font-size: clamp(19px, 1.5vw, 20px);
   letter-spacing: 0.1em;
   background: radial-gradient(circle at 34% 28%, #8cc0ff 0%, #3a7fd0 26%, #1f5eaa 52%, #123f78 80%, #0d2f5c 100%);
   box-shadow:

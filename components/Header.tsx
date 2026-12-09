@@ -28,6 +28,31 @@ export default function Header() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  // 右上の丸いメニューボタンは、読み進めている（下へスクロールしている）間は上へ逃がし、本文の右端を隠さない。
+  // 少しでも上へ戻すと、すぐ出す。キーボードで選んだときは CSS（:focus-visible）で必ず出す
+  useEffect(() => {
+    const html = document.documentElement;
+    let last = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const dy = y - last;
+      if (Math.abs(dy) < 6) return;
+      html.toggleAttribute("data-menu-away", dy > 0 && y > 160);
+      last = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      html.removeAttribute("data-menu-away");
+    };
+  }, []);
   const isCurrent = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href);
 

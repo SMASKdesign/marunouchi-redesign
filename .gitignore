@@ -11,3 +11,8 @@ preview-*.png
 preview-*.jpeg
 
 .vercel
+
+# 静的ファイル＋PHP の版（npm run build:static）の組み立てと、手元の確認の記録
+.build-static/
+dist-static/
+.php-local/

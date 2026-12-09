@@ -3,7 +3,7 @@
 // 環境変数で渡す（.env.example を参照）。コードやリポジトリには書かない。
 import nodemailer from "nodemailer";
 import { SITE_URL } from "@/lib/site";
-import { LIMITS, contactText, isKnownType, validateContact, type ContactPayload } from "@/lib/contact";
+import { LIMITS, contactText, isKnownType, normalizeContact, validateContact, type ContactPayload } from "@/lib/contact";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,7 +56,7 @@ function clientIp(req: Request) {
 const ALLOWED_HOSTS = new Set(
   [
     new URL(SITE_URL).host,
-    ...(process.env.PRODUCTION_HOSTS ?? "marunouchi-asset.co.jp,www.marunouchi-asset.co.jp").split(","),
+    ...(process.env.PRODUCTION_HOSTS?.trim() || "marunouchi-asset.co.jp,www.marunouchi-asset.co.jp").split(","),
   ]
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean),
@@ -143,14 +143,14 @@ export async function POST(req: Request) {
     return ok();
   }
 
-  const v = {
+  const v = normalizeContact({
     company: str(raw.company, LIMITS.company),
     name: str(raw.name, LIMITS.name),
     email: str(raw.email, LIMITS.email),
     phone: str(raw.phone, LIMITS.phone),
     type: str(raw.type, 100),
     message: str(raw.message, LIMITS.message),
-  };
+  });
   // 画面（JSON）からの送信は、送信ボタンの前で同意を確かめている。
   // JS なしのふつうのフォーム送信では、ここで同意の欄を確かめる
   const agreed = isForm ? Boolean(str((raw as Record<string, unknown>).agree, 10)) : true;

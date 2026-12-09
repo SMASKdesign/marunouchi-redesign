@@ -7,6 +7,11 @@ import Ring from "./Ring";
 import { meta, serviceDetail, services, type ServiceSlug } from "@/lib/content";
 import { jsonLd, serviceJsonLd } from "@/lib/site";
 
+// 文節の区切り（word-break: auto-phrase）が語の途中で折ってしまう言葉は、ひとまとまりで送る
+const KEEP_TOGETHER = /(感覚的に|実行可能性)/;
+const keepWords = (text: string) =>
+  text.split(KEEP_TOGETHER).map((part, i) => (i % 2 ? <span key={i} className="nb">{part}</span> : part));
+
 const ART = { "web-system": "map", consulting: "plan", creative: "mark" } as const;
 
 export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
@@ -72,7 +77,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
                 <li key={w.no} className="rv">
                   <p className="what-no">{w.no}</p>
                   <h3 className="what-title">{w.title}</h3>
-                  <p className="what-text">{w.body}</p>
+                  <p className="what-text">{keepWords(w.body)}</p>
                 </li>
               ))}
             </ol>

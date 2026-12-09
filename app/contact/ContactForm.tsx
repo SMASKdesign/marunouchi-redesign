@@ -8,6 +8,7 @@ import {
   CONTACT_ENDPOINT,
   LIMITS,
   contactText as t,
+  normalizeContact,
   validateContact,
   type ContactField,
   type ContactPayload,
@@ -23,7 +24,7 @@ function Tag({ required }: { required: boolean }) {
 function read(form: HTMLFormElement): ContactPayload {
   const d = new FormData(form);
   const s = (k: string) => String(d.get(k) ?? "").trim();
-  return {
+  return normalizeContact({
     company: s("company"),
     name: s("name"),
     email: s("email"),
@@ -31,7 +32,7 @@ function read(form: HTMLFormElement): ContactPayload {
     type: String(d.get("type") ?? ""),
     message: s("message"),
     website: String(d.get("website") ?? ""),
-  };
+  });
 }
 
 // 送信先は /api/contact/（app/api/contact/route.ts）。届いた内容は info@ へメールで送る。
