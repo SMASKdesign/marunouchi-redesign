@@ -359,7 +359,6 @@ export const company = {
     { th: "代表取締役", td: "中沢 沙希也" },
     { th: "設立", td: "2026年9月1日" },
     { th: "事業内容", td: "services" },
-    { th: "主要取引銀行", td: "GMOあおぞらネット銀行" },
   ],
   note1: "お問い合わせは",
   noteLink: "お問い合わせフォーム",
