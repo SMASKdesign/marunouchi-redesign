@@ -413,9 +413,10 @@ a:hover .cl-arrow {
   }
 }
 
-/* 右上に固定の丸いメニューボタン。広い画面では上の項目と重ねず、スクロールしてから出す */
+/* 右上に固定の丸いメニューボタン。広い画面では上の項目と重ねず、スクロールしてから出す
+   （960.02px：拡大表示で幅が 960.5px などになっても、スマホ用と PC 用の間にすき間を作らない） */
 @supports (animation-timeline: scroll()) {
-  @media (min-width: 961px) {
+  @media (min-width: 960.02px) {
     .menu-btn:not(.menu-btn-close) {
       animation: menu-show linear both;
       animation-timeline: scroll(root);
@@ -426,7 +427,7 @@ a:hover .cl-arrow {
 
 /* スクロール連動に未対応のブラウザ（Firefox など）では、Header.tsx が付ける data-scrolled で出し入れする */
 @supports not (animation-timeline: scroll()) {
-  @media (min-width: 961px) {
+  @media (min-width: 960.02px) {
     .menu-btn:not(.menu-btn-close) {
       transition: opacity 0.25s var(--ease-out), scale 0.25s var(--ease-out), visibility 0.25s;
     }
@@ -1424,8 +1425,9 @@ html[data-splash="out"] .splash {
   }
 }
 
-/* 狭い画面：円は見出しの後ろに大きく沈め、約束は縦に並べる */
-@media (max-width: 1000px) {
+/* 狭い画面：円は見出しの後ろに大きく沈め、約束は縦に並べる
+   （1140px 以下：円の四隅に置くと、01・02 の説明文が下の 03・04 の数字に届くため） */
+@media (max-width: 1140px) {
   .value-orbit {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
