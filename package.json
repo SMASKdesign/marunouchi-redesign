@@ -1,0 +1,21 @@
+{
+  "name": "marunouchi-redesign",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 5660",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 5660"
+  },
+  "dependencies": {
+    "next": "^15.5.29",
+    "react": "^19.1.10",
+    "react-dom": "^19.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

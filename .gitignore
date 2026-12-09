@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+.claude/settings.local.json
+# 確認用の画面写真は手元だけ
+preview-*.png
+preview-*.jpeg
