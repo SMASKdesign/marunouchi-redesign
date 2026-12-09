@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { LAST_UPDATED, SITE_URL } from "@/lib/site";
 
 // 今のサイトの sitemap.xml と同じ並び・同じ優先度
 const pages: { path: string; priority: number }[] = [
@@ -17,6 +17,7 @@ const pages: { path: string; priority: number }[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
+    lastModified: LAST_UPDATED,
     changeFrequency: "monthly",
     priority,
   }));

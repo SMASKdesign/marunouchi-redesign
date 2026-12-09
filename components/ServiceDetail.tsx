@@ -4,7 +4,8 @@ import CityArt from "./CityArt";
 import ContactCta from "./ContactCta";
 import Arrow from "./Arrow";
 import Ring from "./Ring";
-import { serviceDetail, services, type ServiceSlug } from "@/lib/content";
+import { meta, serviceDetail, services, type ServiceSlug } from "@/lib/content";
+import { jsonLd, serviceJsonLd } from "@/lib/site";
 
 const ART = { "web-system": "map", consulting: "plan", creative: "mark" } as const;
 
@@ -14,6 +15,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(serviceJsonLd(s, meta[slug].description))} />
       <PageHead
         crumbs={[
           { href: "/", label: "トップページ" },

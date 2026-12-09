@@ -7,6 +7,9 @@ import { address, meta } from "@/lib/content";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://marunouchi-asset.co.jp").replace(/\/$/, "");
 
 export const SITE_NAME = "丸ノ内資産株式会社";
+
+// 中身（文言・ページ）を最後に変えた日。sitemap.xml の lastmod に使う。文言を直したらここも更新する
+export const LAST_UPDATED = "2026-12-09";
 export const SITE_NAME_EN = "MARUNOUCHISHISAN INC.";
 
 export const OG_IMAGE = {
@@ -85,6 +88,29 @@ export const websiteJsonLd = {
   inLanguage: "ja",
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
+
+// 事業ページの構造化データ（Service）。名前・説明・対応範囲は画面の文言と同じものだけを使う
+export function serviceJsonLd(s: { slug: string; name: string; scope: string[] }, description: string) {
+  const url = `${SITE_URL}/services/${s.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: s.name,
+    serviceType: s.name,
+    description,
+    url,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${s.name}の対応範囲`,
+      itemListElement: s.scope.map((name) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name },
+      })),
+    },
+  };
+}
 
 // JSON-LD を <script> に安全に入れる（"<" を逃がして、文中の </script> で途切れないようにする）
 export function jsonLd(data: unknown) {
