@@ -314,6 +314,29 @@ a:hover .cl-arrow {
   color: var(--blue-hi);
 }
 
+/* 折り返したときも行の長さをそろえ、行間を詰める */
+.cl-text {
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* 幅の狭いスマホ（375px 未満）では、丸と字を少し小さくして「〜の詳細」を1行に収める */
+@media (max-width: 374px) {
+  .cl {
+    gap: 12px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .cl-dot {
+    width: 64px;
+    height: 64px;
+  }
+  .cl-core {
+    width: 48px;
+    height: 48px;
+  }
+}
+
 /* ---------- ヘッダー ---------- */
 
 .site-header {
@@ -1152,6 +1175,8 @@ html[data-splash="out"] .splash {
   }
   .feat-en {
     margin-top: 18px;
+    /* 320px 幅でも MANAGEMENT が欄からはみ出さない大きさにする */
+    font-size: min(40px, 11.6vw);
   }
   .feat-card,
   .feat:nth-child(even) .feat-card {
@@ -2069,6 +2094,8 @@ html[data-splash="out"] .splash {
   background: rgb(255 255 255 / 0.07);
   font-size: 14px;
   line-height: 1.5;
+  /* 2行になるとき、最後の行に2文字だけ残さない */
+  text-wrap: balance;
 }
 
 .pills li::before {

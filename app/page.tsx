@@ -120,7 +120,11 @@ export default function HomePage() {
                   <circle cx="50" cy="50" r="49.4" pathLength={1} transform="rotate(-135 50 50)" />
                 </svg>
                 <p className="en-label">{home.value.label}</p>
-                <h2 id="value-heading" className="h2">{home.value.title}</h2>
+                <h2 id="value-heading" className="h2">
+                  {/* 狭い画面で「価値」だけが次の行に落ちないよう、句の切れ目で折り返す（文言はそのまま） */}
+                  <span className="nb">{home.value.title.slice(0, 4)}</span>
+                  <span className="nb">{home.value.title.slice(4)}</span>
+                </h2>
                 <p className="sec-lead">{home.value.lead}</p>
               </div>
               <ul className="value-grid">
