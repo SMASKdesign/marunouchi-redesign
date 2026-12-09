@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import { home, services } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
 import Motto from "@/components/Motto";
+import { ja } from "@/lib/ja";
 
 export const metadata: Metadata = pageMeta("home", "/");
 
@@ -30,9 +31,9 @@ export default function HomePage() {
             </h1>
             <div className="hero-foot">
               <p className="hero-lead">
-                <span className="hero-lead-1">{home.lead1}</span>
+                <span className="hero-lead-1">{ja(home.lead1)}</span>
                 <br />
-                {home.lead2}
+                {ja(home.lead2)}
               </p>
               <div className="hero-actions">
                 <CircleLink href="/services/">{home.ctaServices}</CircleLink>
@@ -53,14 +54,14 @@ export default function HomePage() {
               <div className="rv">
                 <p className="en-label" lang="en">{home.philosophy.label}</p>
                 <h2 id="philosophy-heading" className="h2 h2-lg">
-                  <span className="nb">{home.philosophy.title1}</span>
+                  <span className="nb">{ja(home.philosophy.title1)}</span>
                   <br />
-                  <span className="nb">{home.philosophy.title2}</span>
+                  <span className="nb">{ja(home.philosophy.title2)}</span>
                 </h2>
               </div>
               <div className="prose rv">
                 {home.philosophy.body.map((p) => (
-                  <p key={p.slice(0, 8)}>{p}</p>
+                  <p key={p.slice(0, 8)}>{ja(p)}</p>
                 ))}
               </div>
             </div>
@@ -73,8 +74,8 @@ export default function HomePage() {
             <div className="sec-head sec-head-row">
               <div>
                 <p className="en-label" lang="en">{home.services.label}</p>
-                <h2 id="services-heading" className="h2">{home.services.title}</h2>
-                <p className="sec-lead">{home.services.lead}</p>
+                <h2 id="services-heading" className="h2">{ja(home.services.title)}</h2>
+                <p className="sec-lead">{ja(home.services.lead)}</p>
               </div>
               <Link href="/services/" className="text-link">
                 {home.services.more}
@@ -92,9 +93,9 @@ export default function HomePage() {
                       <CityArt variant={ART[s.slug]} className="feat-canvas" />
                     </div>
                     <div className="feat-body">
-                      <h3 className="feat-name">{s.name}</h3>
-                      <p className="feat-tag">{s.tagline}</p>
-                      <p className="feat-text">{s.summary}</p>
+                      <h3 className="feat-name">{ja(s.name)}</h3>
+                      <p className="feat-tag">{ja(s.tagline)}</p>
+                      <p className="feat-text">{ja(s.summary)}</p>
                       <CircleMark />
                     </div>
                   </Link>
@@ -124,14 +125,14 @@ export default function HomePage() {
                   <span className="nb">{home.value.title.slice(0, 4)}</span>
                   <span className="nb">{home.value.title.slice(4)}</span>
                 </h2>
-                <p className="sec-lead">{home.value.lead}</p>
+                <p className="sec-lead">{ja(home.value.lead)}</p>
               </div>
               <ul className="value-grid">
                 {home.value.items.map((v) => (
                   <li key={v.no} className="value-item rv">
                     <p className="value-no">{v.no}</p>
-                    <h3 className="value-title">{v.title}</h3>
-                    <p className="value-text">{v.body}</p>
+                    <h3 className="value-title">{ja(v.title)}</h3>
+                    <p className="value-text">{ja(v.body)}</p>
                   </li>
                 ))}
               </ul>

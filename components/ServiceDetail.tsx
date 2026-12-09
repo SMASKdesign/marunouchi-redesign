@@ -6,11 +6,7 @@ import Arrow from "./Arrow";
 import Ring from "./Ring";
 import { meta, serviceDetail, services, type ServiceSlug } from "@/lib/content";
 import { jsonLd, serviceJsonLd } from "@/lib/site";
-
-// 文節の区切り（word-break: auto-phrase）が語の途中で折ってしまう言葉は、ひとまとまりで送る
-const KEEP_TOGETHER = /(感覚的に|実行可能性)/;
-const keepWords = (text: string) =>
-  text.split(KEEP_TOGETHER).map((part, i) => (i % 2 ? <span key={i} className="nb">{part}</span> : part));
+import { ja } from "@/lib/ja";
 
 const ART = { "web-system": "map", consulting: "plan", creative: "mark" } as const;
 
@@ -40,10 +36,10 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
             </div>
             <div className="intro-text">
               <p className="intro-no" aria-hidden="true">{s.no}</p>
-              <h2 className="h2 h2-lg rv">{s.tagline}</h2>
+              <h2 className="h2 h2-lg rv">{ja(s.tagline)}</h2>
               <div className="prose rv">
                 {s.intro.map((p) => (
-                  <p key={p.slice(0, 10)}>{p}</p>
+                  <p key={p.slice(0, 10)}>{ja(p)}</p>
                 ))}
               </div>
             </div>
@@ -54,12 +50,12 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           <div className="container">
             <div className="sec-head">
               <p className="en-label" lang="en">{serviceDetail.issuesLabel}</p>
-              <h2 id="issues-heading" className="h2">{serviceDetail.issuesTitle}</h2>
+              <h2 id="issues-heading" className="h2">{ja(serviceDetail.issuesTitle)}</h2>
             </div>
             <ul className="issues">
               {s.issues.map((x) => (
                 <li key={x} className="rv">
-                  <p>{x}</p>
+                  <p>{ja(x)}</p>
                 </li>
               ))}
             </ul>
@@ -70,22 +66,22 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           <div className="container">
             <div className="sec-head">
               <p className="en-label" lang="en">{serviceDetail.whatLabel}</p>
-              <h2 id="what-heading" className="h2">{serviceDetail.whatTitle}</h2>
+              <h2 id="what-heading" className="h2">{ja(serviceDetail.whatTitle)}</h2>
             </div>
             <ol className="what">
               {s.whatWeDo.map((w) => (
                 <li key={w.no} className="rv">
                   <p className="what-no">{w.no}</p>
-                  <h3 className="what-title">{w.title}</h3>
-                  <p className="what-text">{keepWords(w.body)}</p>
+                  <h3 className="what-title">{ja(w.title)}</h3>
+                  <p className="what-text">{ja(w.body)}</p>
                 </li>
               ))}
             </ol>
             <div className="scope-block rv">
-              <h3 className="scope-title">{serviceDetail.scopeTitle}</h3>
+              <h3 className="scope-title">{ja(serviceDetail.scopeTitle)}</h3>
               <ul className="pills">
                 {s.scope.map((x) => (
-                  <li key={x}>{x}</li>
+                  <li key={x}>{ja(x)}</li>
                 ))}
               </ul>
             </div>
@@ -97,10 +93,10 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
             <div className="container split">
               <div className="sec-head">
                 <p className="en-label" lang="en">{serviceDetail.techLabel}</p>
-                <h2 id="tech-heading" className="h2">{serviceDetail.techTitle}</h2>
+                <h2 id="tech-heading" className="h2">{ja(serviceDetail.techTitle)}</h2>
                 <div className="prose" style={{ marginTop: 8 }}>
                   {s.tech.body.map((p) => (
-                    <p key={p.slice(0, 10)}>{p}</p>
+                    <p key={p.slice(0, 10)}>{ja(p)}</p>
                   ))}
                 </div>
               </div>
@@ -108,7 +104,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
                 {s.tech.list.map((t) => (
                   <div key={t.term}>
                     <dt>{t.term}</dt>
-                    <dd>{t.desc}</dd>
+                    <dd>{ja(t.desc)}</dd>
                   </div>
                 ))}
               </dl>
@@ -124,7 +120,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
                 <Link key={o.slug} href={`/services/${o.slug}/`} className="other rv">
                   <div>
                     <p className="other-en" lang="en">{o.en}</p>
-                    <p className="other-name">{o.name}</p>
+                    <p className="other-name">{ja(o.name)}</p>
                   </div>
                   <p className="other-more">
                     <span className="cl-dot" aria-hidden="true" style={{ color: "var(--blue)" }}>

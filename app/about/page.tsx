@@ -6,6 +6,7 @@ import Arrow from "@/components/Arrow";
 import { about } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
 import Motto from "@/components/Motto";
+import { ja } from "@/lib/ja";
 
 export const metadata: Metadata = pageMeta("about", "/about/");
 
@@ -22,10 +23,10 @@ export default function AboutPage() {
         <section className="section" aria-labelledby="mission-heading">
           <div className="container">
             <p className="en-label" lang="en">{about.mission.label}</p>
-            <h2 id="mission-heading" className="mission-title rv">{about.mission.title}</h2>
+            <h2 id="mission-heading" className="mission-title rv">{ja(about.mission.title)}</h2>
             <div className="mission-body rv">
               {about.mission.body.map((p) => (
-                <p key={p.slice(0, 10)}>{p}</p>
+                <p key={p.slice(0, 10)}>{ja(p)}</p>
               ))}
             </div>
           </div>
@@ -36,15 +37,15 @@ export default function AboutPage() {
           <div className="container">
             <div className="sec-head">
               <p className="en-label" lang="en">{about.principles.label}</p>
-              <h2 id="principles-heading" className="h2">{about.principles.title}</h2>
+              <h2 id="principles-heading" className="h2">{ja(about.principles.title)}</h2>
             </div>
             <ul className="rows">
               {about.principles.items.map((v) => (
                 <li key={v.no} className="row rv">
                   <p className="row-no">{v.no}</p>
                   <div className="row-body">
-                    <h3 className="row-title">{v.title}</h3>
-                    <p className="row-text">{v.body}</p>
+                    <h3 className="row-title">{ja(v.title)}</h3>
+                    <p className="row-text">{ja(v.body)}</p>
                   </div>
                 </li>
               ))}
@@ -62,11 +63,11 @@ export default function AboutPage() {
             <div className="stance rv">
               <div>
                 <p className="en-label" lang="en">{about.stance.label}</p>
-                <h2 id="stance-heading" className="h2">{about.stance.title}</h2>
+                <h2 id="stance-heading" className="h2">{ja(about.stance.title)}</h2>
               </div>
               <div className="prose">
                 {about.stance.body.map((p) => (
-                  <p key={p.slice(0, 10)}>{p}</p>
+                  <p key={p.slice(0, 10)}>{ja(p)}</p>
                 ))}
                 <Link href="/company/" className="text-link">
                   {about.stance.link}

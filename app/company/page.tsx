@@ -4,6 +4,7 @@ import PageHead from "@/components/PageHead";
 import ContactCta from "@/components/ContactCta";
 import { address, company, services } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
+import { jaAddress } from "@/lib/ja";
 
 export const metadata: Metadata = pageMeta("company", "/company/");
 
@@ -27,7 +28,7 @@ export default function CompanyPage() {
                       <td className="keep-all">
                         {address.zip}
                         <br />
-                        {address.line}
+                        {jaAddress(address.line)}
                       </td>
                     ) : r.td === "services" ? (
                       <td>

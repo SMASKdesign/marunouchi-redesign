@@ -138,9 +138,23 @@ function ma_client_ip(): string
     return (string) ($_SERVER['REMOTE_ADDR'] ?? 'local');
 }
 
+/**
+ * 送信回数の記録などの置き場（公開フォルダの外）。
+ * 空なら、公開フォルダの 1 つ上（自分のホームの中）の marunouchi-contact-data。
+ * 共用サーバーの一時フォルダ（/tmp）は他の利用者と同じ場所なので使わない。そこも使えない時だけ一時フォルダ
+ */
+function ma_data_dir(): string
+{
+    $set = ma_cfg('DATA_DIR');
+    if ($set !== '') return $set;
+    $root = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/\\');
+    if ($root !== '' && is_writable(dirname($root))) return dirname($root) . DIRECTORY_SEPARATOR . 'marunouchi-contact-data';
+    return sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'marunouchi-contact';
+}
+
 function ma_too_many(string $ip): bool
 {
-    $dir = ma_cfg('DATA_DIR', sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'marunouchi-contact');
+    $dir = ma_data_dir();
     if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
         error_log('[contact] 回数の記録の置き場を作れません：' . $dir);
         return false; // 数えられない時も、問い合わせは止めない
@@ -302,7 +316,11 @@ function ma_smtp(string $from, string $to, string $data): void
 {
     $host = ma_cfg('SMTP_HOST');
     $port = (int) ma_cfg('SMTP_PORT', '587');
-    $secure = ma_cfg('SMTP_SECURE', $port === 465 ? 'ssl' : 'starttls');
+    $secure = strtolower(trim(ma_cfg('SMTP_SECURE', $port === 465 ? 'ssl' : 'starttls')));
+    // ssl・starttls・none のほか（true・tls など）は受けない。受けると暗号なしでパスワードを送ってしまう
+    if (!in_array($secure, ['ssl', 'starttls', 'none'], true)) {
+        throw new RuntimeException('SMTP_SECURE は ssl・starttls・none のどれかにしてください');
+    }
     $local = in_array($host, ['127.0.0.1', 'localhost', '::1'], true);
     if ($secure === 'none' && !$local) throw new RuntimeException('暗号なしの送信は、この PC の中だけです');
     $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host]]);
@@ -379,7 +397,7 @@ try {
         if (!mail($to, ma_mime($subject), $encodedBody, $headers, '-f' . $from)) throw new RuntimeException('mail() が失敗しました');
     } elseif ($transport === 'log') {
         // 手元で試す時だけ：送らずに、写しをファイルに残す（本番では使わない）
-        $dir = ma_cfg('DATA_DIR', sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'marunouchi-contact');
+        $dir = ma_data_dir();
         if (!is_dir($dir)) @mkdir($dir, 0700, true);
         $ok = @file_put_contents($dir . DIRECTORY_SEPARATOR . 'mail-log.txt', "To: {$to}\nReply-To: {$v['name']} <{$v['email']}>\nSubject: {$subject}\n\n{$body}\n\n=====\n", FILE_APPEND | LOCK_EX);
         if ($ok === false) throw new RuntimeException('写しを残せません');

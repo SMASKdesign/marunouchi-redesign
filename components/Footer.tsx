@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { address } from "@/lib/content";
+import { jaAddress } from "@/lib/ja";
 import CityArt from "@/components/CityArt";
 
 // フッター：濃い地を区画と同じ弧で切り、最後に最初の画面の夜の街を遠くから見せる。
@@ -16,7 +17,7 @@ export default function Footer() {
           <p className="footer-address">
             {address.zip}
             <br />
-            {address.line}
+            {jaAddress(address.line)}
           </p>
         </div>
         <nav aria-label="フッターナビゲーション" className="footer-nav">

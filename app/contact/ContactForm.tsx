@@ -259,11 +259,13 @@ export default function ContactForm() {
             aria-describedby={errors.agree ? "agree-error" : undefined}
             onChange={() => clearError("agree")}
           />
-          <span>
+          {/* Safari でも「プライバシーポリ｜シー」と切れないよう、語の切れ目でだけ折る（.ja） */}
+          <span className="ja">
             <Link href="/privacy/" target="_blank" rel="noopener">
               プライバシーポリシー
               <span className="sr-only">（新しいタブで開きます）</span>
             </Link>
+            <wbr />
             {c.agree}
           </span>
           <Tag required />

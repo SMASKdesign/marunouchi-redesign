@@ -12,6 +12,7 @@
     "preview:static": "node scripts/php-local.mjs"
   },
   "dependencies": {
+    "budoux": "0.10.5",
     "next": "^15.5.29",
     "nodemailer": "^10.6.5",
     "react": "^19.1.10",

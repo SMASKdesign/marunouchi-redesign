@@ -107,7 +107,9 @@ fs.copyFileSync(path.join(ROOT, "php/contact.php"), path.join(PUB, "api/contact/
 write(
   path.join(PUB, "api/contact/.htaccess"),
   `# 受け口（index.php）のほかは開けない（rules.json・config.php など）
-<FilesMatch "^(?!index\\.php$)">
+# 送り先は /api/contact/（フォルダの URL）。Apache はこの時「空のファイル名」で許可を確かめてから
+# index.php に回すので、空も許す（許さないと、フォームの送信がすべて 403 になる）
+<FilesMatch "^(?!(index\\.php)?$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -197,6 +199,34 @@ write(
 `,
 );
 
+// /favicon.ico：ブラウザや検索のロボットが決め打ちで取りに来る。無いと毎回 404 ページ（約 40KB）を返すので、
+// ホーム画面用のアイコン（apple-icon。中身は 180px の PNG）を ICO の箱に入れて置く（ICO は中に PNG をそのまま持てる）
+{
+  const png = fs.readFileSync(path.join(PUB, "apple-icon"));
+  if (png.readUInt32BE(0) !== 0x89504e47) throw new Error("apple-icon が PNG ではありません");
+  const w = png.readUInt32BE(16);
+  const h = png.readUInt32BE(20);
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(0, 0); // 予約
+  head.writeUInt16LE(1, 2); // 種類：アイコン
+  head.writeUInt16LE(1, 4); // 画像の数
+  head.writeUInt8(w >= 256 ? 0 : w, 6);
+  head.writeUInt8(h >= 256 ? 0 : h, 7);
+  head.writeUInt16LE(1, 10); // 面の数
+  head.writeUInt16LE(32, 12); // 色の深さ
+  head.writeUInt32LE(png.length, 14);
+  head.writeUInt32LE(22, 18); // 画像の始まり
+  fs.writeFileSync(path.join(PUB, "favicon.ico"), Buffer.concat([head, png]));
+}
+
+// 中身の無いフォルダ（Next.js の書き出しで残る物）は上げない
+(function prune(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) prune(path.join(dir, e.name));
+  }
+  if (dir !== PUB && fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+})(PUB);
+
 // 手元で試す時（php -S と scripts/php-router.php）に、同じ見出しを付けるための控え
 write(
   path.join(DIST, "local-headers.json"),
@@ -221,13 +251,14 @@ return [
     // SMTP で送る時だけ（会社のメールサーバー）
     'SMTP_HOST' => '',
     'SMTP_PORT' => '587',        // 465：初めから暗号化（ssl）／587：途中から暗号化（starttls）
+    'SMTP_SECURE' => '',         // 空ならポートで決める。書く時は ssl か starttls（true・false ではない）
     'SMTP_USER' => '',
     'SMTP_PASS' => '',
 
     // 本番の住所（カンマ区切り）。ほかのサイトからの送信を止めるのに使う。空なら marunouchi-asset.co.jp と www.
     'PRODUCTION_HOSTS' => '',
 
-    // 送信回数を数える記録の置き場所（公開フォルダの外。空ならサーバーの一時フォルダ）
+    // 送信回数を数える記録の置き場所（公開フォルダの外。空なら公開フォルダの 1 つ上の marunouchi-contact-data）
     'DATA_DIR' => '',
 
     // サーバーの前の中継（nginx など）が本当の送り主を見出しで渡す時だけ、その名前（例：X-Real-IP）。

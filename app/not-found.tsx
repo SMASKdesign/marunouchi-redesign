@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CircleLink from "@/components/CircleLink";
+import { ja } from "@/lib/ja";
 
 // 文言は今のサイトの 404 ページと同じ
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default function NotFound() {
         <p className="page-head-en" lang="en">404 NOT FOUND</p>
         <h1 className="page-head-title">お探しのページが見つかりません。</h1>
         <p className="page-head-lead">
-          URLが変更されたか、ページが削除された可能性があります。お手数ですが、以下のリンクからお進みください。
+          {ja("URLが変更されたか、ページが削除された可能性があります。お手数ですが、以下のリンクからお進みください。")}
         </p>
         <nav aria-label="主なページ" className="nf-nav">
           <ul>

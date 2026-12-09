@@ -165,6 +165,13 @@ label {
   display: inline-block;
 }
 
+/* 文節の区切り（lib/ja.tsx が入れる <wbr>）でだけ折り返す。Safari でも語の途中で切れない。
+   1 つの文節が幅に収まらない時だけ、はみ出さずに途中で折る */
+.ja {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .en,
 .en-label {
   font-family: var(--en);
@@ -2105,6 +2112,8 @@ html[data-splash="out"] .splash {
   line-height: 0.95;
   letter-spacing: -0.045em;
   text-wrap: balance;
+  /* 文字の間隔を広げる設定でも、長い 1 語がはみ出して切れない（WCAG 1.4.12） */
+  overflow-wrap: anywhere;
   background: linear-gradient(110deg, var(--ink) 0%, var(--ink) 45%, var(--blue) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -2742,7 +2751,7 @@ html[data-splash="out"] .splash {
 
 .keep-all {
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .td-en {
@@ -2948,6 +2957,27 @@ textarea.field-input {
   gap: 12px;
   min-height: 44px;
   font-size: 14px;
+}
+
+/* 「必須」の札は縦に割れない・押し出されない */
+.agree .tag {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 320px 幅：「プライバシーポリシー」（折らない 1 語）と札が並びきるよう、間だけ詰める */
+@media (max-width: 359px) {
+  .agree {
+    gap: 8px;
+  }
+
+  .agree .tag {
+    padding-inline: 8px;
+  }
+
+  .agree input {
+    margin: 0;
+  }
 }
 
 .agree input[aria-invalid="true"] {

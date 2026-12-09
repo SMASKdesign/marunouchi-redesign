@@ -7,6 +7,7 @@ import ContactCta from "@/components/ContactCta";
 import Process from "@/components/Process";
 import { services, servicesPage } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
+import { ja } from "@/lib/ja";
 
 export const metadata: Metadata = pageMeta("services", "/services/");
 
@@ -34,14 +35,14 @@ export default function ServicesPage() {
                       <CityArt variant={ART[s.slug]} className="feat-canvas" />
                     </Link>
                     <div className="feat-body">
-                      <h2 className="feat-name">{s.name}</h2>
-                      <p className="feat-tag">{s.tagline}</p>
-                      <p className="feat-text">{s.summary}</p>
+                      <h2 className="feat-name">{ja(s.name)}</h2>
+                      <p className="feat-tag">{ja(s.tagline)}</p>
+                      <p className="feat-text">{ja(s.summary)}</p>
                       <div className="svc-scope">
-                        <h3 className="svc-scope-title">{servicesPage.scopeTitle}</h3>
+                        <h3 className="svc-scope-title">{ja(servicesPage.scopeTitle)}</h3>
                         <ul className="pills">
                           {s.scope.map((x) => (
-                            <li key={x}>{x}</li>
+                            <li key={x}>{ja(x)}</li>
                           ))}
                         </ul>
                       </div>

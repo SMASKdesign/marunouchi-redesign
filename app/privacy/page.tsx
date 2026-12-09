@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import { privacy } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
+import { ja } from "@/lib/ja";
 
 export const metadata: Metadata = pageMeta("privacy", "/privacy/");
 
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
             </p>
             {privacy.sections.map((s) => (
               <section key={s.h}>
-                <h2>{s.h}</h2>
+                <h2>{ja(s.h)}</h2>
                 {s.p.map((p) => (
                   <p key={p.slice(0, 10)}>
                     {p}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE_URL, jsonLd } from "@/lib/site";
+import { ja } from "@/lib/ja";
 
 type Crumb = { href?: string; label: string };
 
@@ -39,8 +40,8 @@ export default function PageHead({ crumbs, label, title, lead }: Props) {
           </ol>
         </nav>
         <p className="page-head-en" lang="en">{label}</p>
-        <h1 className="page-head-title">{title}</h1>
-        {lead ? <p className="page-head-lead">{lead}</p> : null}
+        <h1 className="page-head-title">{ja(title)}</h1>
+        {lead ? <p className="page-head-lead">{ja(lead)}</p> : null}
       </div>
       <svg viewBox="0 0 600 600" className="page-head-arcs" aria-hidden="true">
         <circle cx="300" cy="300" r="290" />
