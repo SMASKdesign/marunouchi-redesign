@@ -5,6 +5,7 @@ import ContactCta from "@/components/ContactCta";
 import Arrow from "@/components/Arrow";
 import { about } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
+import Motto from "@/components/Motto";
 
 export const metadata: Metadata = pageMeta("about", "/about/");
 
@@ -28,9 +29,7 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          <p className="motto">
-            <span>{about.mission.motto}</span>
-          </p>
+          <Motto text={about.mission.motto} />
         </section>
 
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="principles-heading">

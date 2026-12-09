@@ -7,6 +7,7 @@ import Arrow from "@/components/Arrow";
 import type { Metadata } from "next";
 import { home, services } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
+import Motto from "@/components/Motto";
 
 export const metadata: Metadata = pageMeta("home", "/");
 
@@ -64,9 +65,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <p className="motto">
-            <span>{home.philosophy.motto}</span>
-          </p>
+          <Motto text={home.philosophy.motto} />
         </section>
 
         <section className="section services" aria-labelledby="services-heading">
