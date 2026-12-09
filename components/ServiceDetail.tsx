@@ -53,7 +53,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="issues-heading">
           <div className="container">
             <div className="sec-head">
-              <p className="en-label">{serviceDetail.issuesLabel}</p>
+              <p className="en-label" lang="en">{serviceDetail.issuesLabel}</p>
               <h2 id="issues-heading" className="h2">{serviceDetail.issuesTitle}</h2>
             </div>
             <ul className="issues">
@@ -69,7 +69,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="what-heading">
           <div className="container">
             <div className="sec-head">
-              <p className="en-label">{serviceDetail.whatLabel}</p>
+              <p className="en-label" lang="en">{serviceDetail.whatLabel}</p>
               <h2 id="what-heading" className="h2">{serviceDetail.whatTitle}</h2>
             </div>
             <ol className="what">
@@ -96,7 +96,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           <section className="section" style={{ paddingTop: 0 }} aria-labelledby="tech-heading">
             <div className="container split">
               <div className="sec-head">
-                <p className="en-label">{serviceDetail.techLabel}</p>
+                <p className="en-label" lang="en">{serviceDetail.techLabel}</p>
                 <h2 id="tech-heading" className="h2">{serviceDetail.techTitle}</h2>
                 <div className="prose" style={{ marginTop: 8 }}>
                   {s.tech.body.map((p) => (
@@ -118,12 +118,12 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
 
         <section className="section" style={{ paddingTop: 0 }} aria-label="その他の事業">
           <div className="container">
-            <p className="en-label">{serviceDetail.otherLabel}</p>
+            <p className="en-label" lang="en">{serviceDetail.otherLabel}</p>
             <div className="others">
               {others.map((o) => (
                 <Link key={o.slug} href={`/services/${o.slug}/`} className="other rv">
                   <div>
-                    <p className="other-en">{o.en}</p>
+                    <p className="other-en" lang="en">{o.en}</p>
                     <p className="other-name">{o.name}</p>
                   </div>
                   <p className="other-more">

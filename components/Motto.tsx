@@ -3,7 +3,7 @@ export default function Motto({ text }: { text: string }) {
   const cut = text.indexOf(", ");
   const parts = cut === -1 ? [text] : [text.slice(0, cut + 1), text.slice(cut + 2)];
   return (
-    <p className="motto">
+    <p className="motto" lang="en">
       <span>
         {parts.map((part, i) => (
           <span key={part} className="motto-line">

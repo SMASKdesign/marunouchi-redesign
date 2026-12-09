@@ -380,7 +380,8 @@ function drawFooter(ctx: CanvasRenderingContext2D, w: number, h: number, progres
   const E = toG(narrow ? 0.52 * w : 0.72 * w, 0.78 * h);
   const ax = ki(A.x);
   const by = ki(B.y);
-  const ex = Math.max(ax + 2, ki(E.x));
+  // スマホ幅では会社の建物が右端で切れないよう、終点を一区画手前にする
+  const ex = Math.max(ax + 2, ki(E.x) - (narrow ? 1 : 0));
   const routeG: G[] = [
     { x: c(ax), y: c(ki(A.y)) },
     { x: c(ax), y: c(by) },
@@ -792,20 +793,23 @@ export default function CityArt({ variant, className }: Props) {
     // 最初の画面：その区画をどこまでスクロールしたか（0〜1）で街を描き変える。
     // 値は --p として区画にも渡し、文字の退き方を CSS で決める
     const hero = variant === "hero" ? (canvas.closest(".hero") as HTMLElement | null) : null;
+    // 値が変わらないとき（区画を通り過ぎたあと・手前にいるとき）は描き直さない
     const readScroll = () => {
-      if (!hero) return;
+      if (!hero) return false;
       const r = hero.getBoundingClientRect();
       const total = r.height - window.innerHeight;
-      scroll = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      const next = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      if (next === scroll && hero.style.getPropertyValue("--p")) return false;
+      scroll = next;
       hero.style.setProperty("--p", scroll.toFixed(4));
       hero.toggleAttribute("data-gone", scroll > 0.42);
+      return true;
     };
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        readScroll();
-        if (!raf) paint();
+        if (readScroll() && !raf) paint();
       });
     };
 

@@ -38,7 +38,7 @@ export default function PageHead({ crumbs, label, title, lead }: Props) {
             ))}
           </ol>
         </nav>
-        <p className="page-head-en">{label}</p>
+        <p className="page-head-en" lang="en">{label}</p>
         <h1 className="page-head-title">{title}</h1>
         {lead ? <p className="page-head-lead">{lead}</p> : null}
       </div>

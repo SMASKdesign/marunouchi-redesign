@@ -21,7 +21,7 @@ export default function AboutPage() {
       <div className="dark">
         <section className="section" aria-labelledby="mission-heading">
           <div className="container">
-            <p className="en-label">{about.mission.label}</p>
+            <p className="en-label" lang="en">{about.mission.label}</p>
             <h2 id="mission-heading" className="mission-title rv">{about.mission.title}</h2>
             <div className="mission-body rv">
               {about.mission.body.map((p) => (
@@ -35,7 +35,7 @@ export default function AboutPage() {
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="principles-heading">
           <div className="container">
             <div className="sec-head">
-              <p className="en-label">{about.principles.label}</p>
+              <p className="en-label" lang="en">{about.principles.label}</p>
               <h2 id="principles-heading" className="h2">{about.principles.title}</h2>
             </div>
             <ul className="rows">
@@ -61,7 +61,7 @@ export default function AboutPage() {
             </div>
             <div className="stance rv">
               <div>
-                <p className="en-label">{about.stance.label}</p>
+                <p className="en-label" lang="en">{about.stance.label}</p>
                 <h2 id="stance-heading" className="h2">{about.stance.title}</h2>
               </div>
               <div className="prose">

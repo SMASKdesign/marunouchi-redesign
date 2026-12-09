@@ -23,8 +23,8 @@ export default function HomePage() {
             <CityArt variant="hero" className="hero-canvas" />
           </div>
           <div className="container hero-inner">
-            <p className="en-label">{home.label}</p>
-            <h1 className="hero-title">
+            <p className="en-label" lang="en">{home.label}</p>
+            <h1 className="hero-title" lang="en">
               <span>{home.titleA}</span>
               <span>{home.titleB}</span>
             </h1>
@@ -51,7 +51,7 @@ export default function HomePage() {
           <div className="container">
             <div className="split">
               <div className="rv">
-                <p className="en-label">{home.philosophy.label}</p>
+                <p className="en-label" lang="en">{home.philosophy.label}</p>
                 <h2 id="philosophy-heading" className="h2 h2-lg">
                   <span className="nb">{home.philosophy.title1}</span>
                   <br />
@@ -72,7 +72,7 @@ export default function HomePage() {
           <div className="container">
             <div className="sec-head sec-head-row">
               <div>
-                <p className="en-label">{home.services.label}</p>
+                <p className="en-label" lang="en">{home.services.label}</p>
                 <h2 id="services-heading" className="h2">{home.services.title}</h2>
                 <p className="sec-lead">{home.services.lead}</p>
               </div>
@@ -87,7 +87,7 @@ export default function HomePage() {
                 <article key={s.slug} className="feat">
                   <Link href={`/services/${s.slug}/`} className="feat-link">
                     <p className="feat-no" aria-hidden="true">{s.no}</p>
-                    <p className="feat-en">{s.en}</p>
+                    <p className="feat-en" lang="en">{s.en}</p>
                     <div className="feat-card">
                       <CityArt variant={ART[s.slug]} className="feat-canvas" />
                     </div>
@@ -118,7 +118,7 @@ export default function HomePage() {
                   </defs>
                   <circle cx="50" cy="50" r="49.4" pathLength={1} transform="rotate(-135 50 50)" />
                 </svg>
-                <p className="en-label">{home.value.label}</p>
+                <p className="en-label" lang="en">{home.value.label}</p>
                 <h2 id="value-heading" className="h2">
                   {/* 狭い画面で「価値」だけが次の行に落ちないよう、句の切れ目で折り返す（文言はそのまま） */}
                   <span className="nb">{home.value.title.slice(0, 4)}</span>

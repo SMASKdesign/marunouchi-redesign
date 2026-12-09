@@ -100,7 +100,8 @@ function transport() {
   });
 }
 
-const MAX_BODY = 20_000;
+// JS なしのふつうの送信では日本語1文字が9文字（%E3%81%82）になる。本文5,000文字が収まる大きさにする
+const MAX_BODY = 64_000;
 
 // JavaScript が動く前に送られたとき（ふつうのフォーム送信）は、JSON ではなく短いページで答える
 function page(title: string, body: string, status: number) {
@@ -117,7 +118,6 @@ export async function POST(req: Request) {
 
   if (!sameOrigin(req)) return reply(403);
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return reply(413);
-  if (tooMany(clientIp(req))) return reply(429);
 
   // 申告の大きさに頼らず、実際に読んだ長さでも確かめる
   let text: string;
@@ -151,13 +151,16 @@ export async function POST(req: Request) {
     type: str(raw.type, 100),
     message: str(raw.message, LIMITS.message),
   });
-  // 画面（JSON）からの送信は、送信ボタンの前で同意を確かめている。
-  // JS なしのふつうのフォーム送信では、ここで同意の欄を確かめる
-  const agreed = isForm ? Boolean(str((raw as Record<string, unknown>).agree, 10)) : true;
+  // 同意はサーバーでも必ず確かめる（画面からは agree: true、JS なしの送信では agree の欄が届く）
+  const agreeRaw = (raw as Record<string, unknown>).agree;
+  const agreed = isForm ? Boolean(str(agreeRaw, 10)) : agreeRaw === true;
   const errors = validateContact(v, agreed);
   const first = Object.values(errors)[0];
   if (first) return reply(400, first);
   if (!isKnownType(v.type)) return reply(400, "お問い合わせ種別を選択してください。");
+
+  // 連続送信の制限は、入力が正しく、これから送るものだけを数える（入力ミスのやり直しで止めない）
+  if (tooMany(clientIp(req))) return reply(429, contactText.tooMany);
 
   const mailer = transport();
   if (!mailer) {

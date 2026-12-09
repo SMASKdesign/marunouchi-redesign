@@ -89,6 +89,7 @@ export default function Header() {
       <button
         type="button"
         className="menu-btn"
+        aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
       >
         <Ring className="menu-ring" />

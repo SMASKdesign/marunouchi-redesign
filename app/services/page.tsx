@@ -29,7 +29,7 @@ export default function ServicesPage() {
                 <article key={s.slug} className="feat feat-static">
                   <div className="feat-link">
                     <p className="feat-no" aria-hidden="true">{s.no}</p>
-                    <p className="feat-en">{s.en}</p>
+                    <p className="feat-en" lang="en">{s.en}</p>
                     <Link href={`/services/${s.slug}/`} className="feat-card" tabIndex={-1} aria-hidden="true">
                       <CityArt variant={ART[s.slug]} className="feat-canvas" />
                     </Link>

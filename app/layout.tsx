@@ -14,8 +14,8 @@ const manrope = Manrope({
   display: "swap",
 });
 
+// 太さを指定しない＝可変フォント1組で 400 と 700 をまかなう（読み込む @font-face が半分になる）
 const noto = Noto_Sans_JP({
-  weight: ["400", "700"],
   variable: "--font-jp",
   display: "swap",
   preload: false,
@@ -36,8 +36,9 @@ export const viewport: Viewport = {
   themeColor: "#eef3fa",
 };
 
-// 初回表示の演出を出すかどうかを、描画の前に決める（ちらつき防止）
-const splashScript = `try{if(!sessionStorage.getItem('ma-splash')){document.documentElement.dataset.splash='on'}}catch(e){}`;
+// 初回表示の演出：トップページに最初に来たときだけ（セッションに1回）。描画の前に決め、終わりもここで決める。
+// 本体の JS が遅い・読めないときでも演出が残らない。キーやタップで、すぐ終えられる
+const splashScript = `try{var d=document.documentElement;if(location.pathname==='/'&&!sessionStorage.getItem('ma-splash')){sessionStorage.setItem('ma-splash','1');d.dataset.splash='on';var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var end=function(){if(d.dataset.splash!=='on')return;d.dataset.splash='out';setTimeout(function(){delete d.dataset.splash},r?400:700)};setTimeout(end,r?400:1900);addEventListener('keydown',end,{once:true});addEventListener('pointerdown',end,{once:true})}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

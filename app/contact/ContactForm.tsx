@@ -86,7 +86,8 @@ export default function ContactForm() {
       const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        // 同意の欄はここまでで確かめ済み。サーバーでも確かめられるように一緒に送る
+        body: JSON.stringify({ ...payload, agree: true }),
       });
       if (res.ok) {
         setStatus("done");

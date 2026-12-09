@@ -19,7 +19,7 @@ export default function NotFound() {
   return (
     <section className="page-head nf">
       <div className="container">
-        <p className="page-head-en">404 NOT FOUND</p>
+        <p className="page-head-en" lang="en">404 NOT FOUND</p>
         <h1 className="page-head-title">お探しのページが見つかりません。</h1>
         <p className="page-head-lead">
           URLが変更されたか、ページが削除された可能性があります。お手数ですが、以下のリンクからお進みください。

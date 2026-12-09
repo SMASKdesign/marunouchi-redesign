@@ -7,7 +7,7 @@ export default function Process({ label, title, lead }: Props) {
     <section className="section process" aria-labelledby="process-heading">
       <div className="container">
         <div className="sec-head">
-          <p className="en-label">{label}</p>
+          <p className="en-label" lang="en">{label}</p>
           <h2 id="process-heading" className="h2">{title}</h2>
           <p className="sec-lead">{lead}</p>
         </div>

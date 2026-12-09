@@ -3,31 +3,28 @@
 import { useEffect, useRef } from "react";
 import Mark from "./Mark";
 
-// 初回表示の演出（セッションに1回）。プライバシーポリシー 6. の記載どおり sessionStorage だけを使う
+// 初回表示の演出の幕。出す・終えるは app/layout.tsx の head の小さなスクリプトが決める（本体の JS を待たない）。
+// ここでは、幕が出ているあいだだけ、裏のヘッダー・本文・フッターへキーボードや読み上げが進まないようにする。
+// 本体の JS が遅れて動いたときに幕がもう消えていれば、何もしない（見えている画面を操作できなくしない）
 export default function Splash() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const html = document.documentElement;
     if (html.dataset.splash !== "on") return;
-    // 演出のあいだは裏のヘッダー・本文・フッターへキーボードや読み上げが進まないようにする
     const behind = [...document.body.children].filter(
       (el): el is HTMLElement => el instanceof HTMLElement && el !== ref.current,
     );
     const release = () => behind.forEach((el) => (el.inert = false));
     behind.forEach((el) => (el.inert = true));
-    try {
-      sessionStorage.setItem("ma-splash", "1");
-    } catch {}
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t1 = window.setTimeout(() => {
-      html.dataset.splash = "out";
+    const watch = new MutationObserver(() => {
+      if (html.dataset.splash === "on") return;
       release();
-    }, reduce ? 400 : 1900);
-    const t2 = window.setTimeout(() => delete html.dataset.splash, reduce ? 800 : 2600);
+      watch.disconnect();
+    });
+    watch.observe(html, { attributes: true, attributeFilter: ["data-splash"] });
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
+      watch.disconnect();
       release();
     };
   }, []);

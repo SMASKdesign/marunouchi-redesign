@@ -14,7 +14,7 @@
 
 declare(strict_types=1);
 
-const MA_MAX_BODY = 20000;
+const MA_MAX_BODY = 64000; // JS なしの送信では日本語1文字が9文字になる。本文5,000文字が収まる大きさ
 const MA_WINDOW = 600;      // 10 分
 const MA_MAX_PER_WINDOW = 5;
 const MA_DEFAULT_TO = 'info@marunouchi-asset.co.jp';
@@ -177,7 +177,6 @@ function ma_too_many(string $ip): bool
     }
 }
 
-if (ma_too_many(ma_client_ip())) ma_reply(429);
 
 // ── 受け取る ─────────────────────────────────────────────
 $text = (string) file_get_contents('php://input', false, null, 0, MA_MAX_BODY + 1);
@@ -223,8 +222,8 @@ $v = [
     'message' => ma_str($raw['message'] ?? null, (int) $L['message']),
 ];
 
-// 画面（JSON）からの送信は、送信ボタンの前で同意を確かめている。ふつうのフォーム送信では、ここで確かめる
-$agreed = $isForm ? ma_str($raw['agree'] ?? null, 10) !== '' : true;
+// 同意はサーバーでも必ず確かめる（画面からは agree: true、JS なしの送信では agree の欄が届く）
+$agreed = $isForm ? ma_str($raw['agree'] ?? null, 10) !== '' : (($raw['agree'] ?? null) === true);
 
 $M = $MA_RULES['messages'];
 $EMAIL = '/^[^\s@<>()\[\]",;:]+@[^\s@<>()\[\]",;:]+\.[^\s@<>()\[\]",;:]+$/uD';
@@ -240,6 +239,9 @@ elseif ($v['message'] === '') $err = $M['message'];
 elseif (!$agreed) $err = $M['agree'];
 if ($err !== null) ma_reply(400, (string) $err);
 if (!in_array($v['type'], $MA_RULES['types'], true)) ma_reply(400, (string) $M['type']);
+
+// 連続送信の制限は、入力が正しく、これから送るものだけを数える（入力ミスのやり直しで止めない）
+if (ma_too_many(ma_client_ip())) ma_reply(429, (string) ($MA_RULES['text']['tooMany'] ?? $MA_RULES['text']['failed']));
 
 // ── メールにする ───────────────────────────────────────────
 $oneLine = fn (string $s): string => trim((string) preg_replace('/[\r\n\t]+/', ' ', $s));
